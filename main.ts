@@ -27,6 +27,9 @@ if (!bytes.subarray(0, 8).equals(pngSignature)) {
 }
 const width = bytes.readUInt32BE(16);
 const height = bytes.readUInt32BE(20);
+if (width === 0 || height === 0) {
+  throw new Error("entry.png has zero width or height");
+}
 if (width > 1024 || height > 1024) {
   throw new Error(`entry.png is ${width}x${height}, over the 1024x1024 limit`);
 }
